@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta id="adminMetaDescription" name="description" content="Panel admin Bintang Agung Hotel untuk mengelola booking, pembayaran, kamar, galeri, langganan email, dan pengaturan operasional hotel.">
+<meta name="theme-color" content="#1a1612">
+<title id="adminSiteTitle">Panel Admin — Bintang Agung Hotel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+<a href="#adminMain" class="admin-skip-link">Lewati ke konten admin</a>
+
+<!-- ══ PAGE: ADMIN LOGIN ══ -->
+<div id="page-admin-login" class="page active">
+  <div class="login-page">
+    <div class="login-side-panel">
+      <div class="login-side-copy">
+        <div class="section-label" style="color:var(--gold)">Portal Internal</div>
+        <h1 id="adminLoginHeading">Operasional Hotel<br><span id="adminLoginHotelShort">Bintang Agung</span></h1>
+        <p>Kelola reservasi, pembayaran, kamar, langganan email website, dan pengaturan hotel dari satu dashboard yang fokus pada operasional harian.</p>
+      </div>
+      <div class="login-side-stats">
+        <div class="login-side-stat"><strong id="adminLoginSubscriberCount">3</strong><span>Subscriber awal</span></div>
+        <div class="login-side-stat"><strong id="adminLoginRoomCount">16</strong><span>Kamar aktif</span></div>
+        <div class="login-side-stat"><strong>14.00</strong><span>Waktu check-in</span></div>
+      </div>
+    </div>
+    <div class="login-box">
+      <div class="login-logo">
+        <div class="login-logo-icon">🏨</div>
+        <h2>Panel Admin</h2>
+        <p id="adminLoginHotelName">Bintang Agung Hotel</p>
+      </div>
+      <div id="loginAlert"></div>
+      <div class="form-field"><label>Username</label><input type="text" id="adm-user" placeholder="admin" autocomplete="username"></div>
+      <div class="form-field"><label>Password</label><input type="password" id="adm-pass" placeholder="••••••••" autocomplete="current-password"></div>
+      <button class="full-btn" style="margin-top:8px" data-action="admin-login">Masuk ke Dashboard</button>
+      <button class="full-btn-outline" data-action="navigate" data-href="index.html">← Kembali ke Website</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: ADMIN DASHBOARD ══ -->
+<div id="page-admin" class="page">
+  <div class="admin-layout">
+    <div class="admin-sidebar-overlay" data-action="close-admin-sidebar"></div>
+    <div class="admin-sidebar">
+      <div class="admin-logo-wrap">
+        <h2 id="adminSidebarHotelName">Bintang Agung</h2>
+        <p>Portal Manajemen</p>
+      </div>
+      <div class="admin-nav">
+        <div class="admin-nav-section">Utama</div>
+        <div class="admin-nav-item active" data-action="admin-section" data-section="dashboard" id="anav-dashboard"><span class="admin-nav-icon">📊</span>Dashboard</div>
+        <div class="admin-nav-section">Operasional</div>
+        <div class="admin-nav-item" data-action="admin-section" data-section="bookings" id="anav-bookings"><span class="admin-nav-icon">📋</span>Booking<span class="admin-nav-badge" id="pendingBadge">2</span></div>
+        <div class="admin-nav-item" data-action="admin-section" data-section="payments" id="anav-payments"><span class="admin-nav-icon">💳</span>Pembayaran</div>
+        <div class="admin-nav-item" data-action="admin-section" data-section="rooms" id="anav-rooms"><span class="admin-nav-icon">🛏️</span>Kamar</div>
+        <div class="admin-nav-item" data-action="admin-section" data-section="customers" id="anav-customers"><span class="admin-nav-icon">👥</span>Pelanggan</div>
+        <div class="admin-nav-section">Konten</div>
+        <div class="admin-nav-item" data-action="admin-section" data-section="gallery" id="anav-gallery"><span class="admin-nav-icon">🖼️</span>Galeri</div>
+        <div class="admin-nav-item" data-action="admin-section" data-section="subscribers" id="anav-subscribers"><span class="admin-nav-icon">✉️</span>Langganan<span class="admin-nav-badge" id="subscriberBadge">3</span></div>
+        <div class="admin-nav-section">Pengaturan</div>
+        <div class="admin-nav-item" data-action="admin-section" data-section="settings" id="anav-settings"><span class="admin-nav-icon">⚙️</span>Pengaturan</div>
+        <hr class="admin-nav-divider">
+        <div class="admin-nav-item" data-action="navigate" data-href="index.html"><span class="admin-nav-icon">🌐</span>Lihat Website</div>
+        <div class="admin-nav-item" data-action="show-page" data-page="admin-login"><span class="admin-nav-icon">🚪</span>Keluar</div>
+      </div>
+      <div class="admin-user">
+        <div class="admin-avatar">AD</div>
+        <div><div class="admin-user-name">Admin</div><div class="admin-user-role">Administrator Utama</div></div>
+      </div>
+    </div>
+    <div class="admin-content" id="adminMain">
+      <div class="admin-topbar">
+        <div class="admin-topbar-head">
+          <button class="admin-menu-toggle" type="button" data-action="toggle-admin-sidebar" aria-label="Buka menu admin">
+            <span></span><span></span><span></span>
+          </button>
+          <div><div class="admin-breadcrumb" id="adminBreadcrumb">Dashboard</div><div class="admin-topbar-title" id="adminPageTitle">Ringkasan Dashboard</div></div>
+        </div>
+        <div class="admin-topbar-actions">
+          <div style="font-size:12px;color:var(--text3)" id="adminClock"></div>
+          <button class="btn-gold" style="padding:8px 16px;font-size:12px" data-action="admin-section" data-section="bookings">+ Booking Baru</button>
+        </div>
+      </div>
+      <div class="admin-main" id="adminContent"></div>
+    </div>
+  </div>
+</div>
+
+<div id="adminModal" class="admin-modal" aria-hidden="true">
+  <div class="admin-modal-backdrop" data-action="close-admin-modal"></div>
+  <div class="admin-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="admin-modal-header">
+      <h3 id="adminModalTitle" class="admin-modal-title">Detail</h3>
+      <button class="admin-modal-close" type="button" data-action="close-admin-modal" aria-label="Tutup modal">×</button>
+    </div>
+    <div class="admin-modal-body" id="adminModalBody"></div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/booking.js"></script>
+<script src="assets/js/admin.js"></script>
+<script src="assets/js/admin-bootstrap.js"></script>
+</body>
+</html>
